@@ -23,7 +23,7 @@ Mar ne bi bilo bolje dovoliti kar zapis
 s katerim bi tvorili množico vseh elementov, ki zadoščajo pogoju~$\phi$?
 %
 Čemu služi omejitev na elemente~$A$?
-
+%
 Na to vprašanje je odgovoril Bertrand Russell.\footnote{Bertrand Arthur William Russell (1872--1970), znameniti filozof, logik in matematik, prejemnik Nobelove nagrade za književnost.}
 %
 Razmislek, ki se po njem imenuje \df{Russellov paradoks}, je v matematiko vnesel pravo krizo temeljev, iz katere je v prvi polovici 20.~stoletja izšla logika in temelji matematike, kot jih poznamo danes.
@@ -96,16 +96,28 @@ Predpišimo tudi pravilo ekstenzionalnosti za razrede.
   $.
 \end{pravilo}
 
+Z razredi lahko delamo tako kot z množicami: tvorimo unije, preseke in produkte
+razredov in govorimo o podrazredih. Pri tem uporabljamo enake oznake za
+operacije kot pri množicah. Paziti moramo le, da razreda nikoli ne uporabimo kot
+element kake množice ali razreda. Na primer, če je $C$ razred, lahko tvorimo
+potenčni razred $\pow{C}$, ki vsebuje vse \emph{podmnožice} $C$:
+%
+\begin{equation*}
+  \pow{C} \defeq \set{ S \such S \in \Set \land S \subseteq C }.
+\end{equation*}
+
+
+
 \begin{zgled}
-  \df{Russellov razred} $R \defeq \set{ S \such S \not\in S }$ vsebuje vse množice, ki niso element same sebe. Paradoks smo razrešili, saj je nesmiselno zapisati $R \in R$.
+  \df{Russellov razred} $R \defeq \set{ S \such \text{$S$ je množica in $S \not\in S$}}$ vsebuje vse množice, ki niso element same sebe. Paradoks smo razrešili, saj je nesmiselno zapisati $R \in R$.
 \end{zgled}
 
 \begin{zgled}
   \df{Razred vseh množic}
   %
-  \begin{equation*}
-    \Set \defeq \set{ S \such \text{$S$ je množica} },
-  \end{equation*}
+  $
+    \Set \defeq \set{ S \such \text{$S$ je množica} }
+  $,
   %
   ki ga nekateri avtorji označijo tudi z $V$, vsebuje vse množice.
 \end{zgled}
@@ -121,8 +133,13 @@ Predpišimo tudi pravilo ekstenzionalnosti za razrede.
 Zadnji zgled pove, da so nekateri razredi pravzaprav množice.
 
 \begin{definicija}
-  Razred $C$ je \textbf{enak množici}~$S$, če imata iste elemente, $\all{x} x \in C \liff x \in S$, v tem
-  primeru pišemo $C = S$. Razred je \textbf{nepravi}, če je enak kaki množici in \textbf{pravi} sicer.
+  Razred $C$ je \textbf{enak množici}~$S$, če imata iste elemente:
+  %
+  \begin{equation*}
+    C = S \iff \all{x} (x \in C \liff x \in S).
+  \end{equation*}
+  %
+  Razred je \textbf{nepravi}, če je enak kaki množici in \textbf{pravi} sicer.
 \end{definicija}
 
 \begin{zgled}
@@ -132,22 +149,12 @@ Zadnji zgled pove, da so nekateri razredi pravzaprav množice.
 \end{zgled}
 
 \begin{zgled}
-  Če je pravi razred~$C = \set{ x \such \phi(x)} \subesteq D$ podrazred razreda~$D$, potem je tudi~$D$ pravi razred. Če bi namreč~$D$ bil množica, bi bil tudi~$C$ množica, saj bi ga tvorili kot podmnožico $\set{x \in D \such \phi(x)}$.
+  Če je pravi razred~$C = \set{ x \such \phi(x)} \subseteq D$ podrazred razreda~$D$, potem je tudi~$D$ pravi razred. Če bi namreč~$D$ bil množica, bi bil tudi~$C$ množica, saj bi ga tvorili kot podmnožico $\set{x \in D \such \phi(x)}$.
 \end{zgled}
 
 \begin{zgled}
   Razred vseh množic~$\Set$ je pravi, saj vsebuje pravi podrazred~$R$.
 \end{zgled}
-
-Z razredi lahko delamo tako kot z množicami: tvorimo unije, preseke in produkte
-razredov in govorimo o podrazredih. Pri tem uporabljamo enake oznake za
-operacije kot pri množicah. Paziti moramo le, da razreda nikoli ne uporabimo kot
-element kake množice ali razreda. Na primer, če je $C$ razred, lahko tvorimo
-potenčni razred $\pow{C}$, ki vsebuje vse \emph{podmnožice} $C$:
-%
-\begin{equation*}
-  \pow{C} \defeq \set{ S \such S \in \Set \land S \subseteq C }.
-\end{equation*}
 
 \section{Družine množic}
 \label{sec:druzine-mnozic}
@@ -202,6 +209,7 @@ V zgornjem zapisu lahko~$D$ obravnavamo kot preslikavo iz naravnih števil v mno
 \end{zgled}
 
 \begin{zgled}
+  \label{zgled:druzina-intervalov}
   Zaprti intervali tvorijo družino $S : I \to \Set$, kjer je
   %
   \begin{align*}
@@ -248,21 +256,29 @@ množic.
 
 Presek in unija družine $A : I \to \Set$ sta definirana takole:
 %
-\begin{align*}
+\begin{align}
+  \label{eq:unija-druzine}%
   \Union{i \in I} A_i &\defeq \set{ x \such \some{i \in I} x \in A_i },
   \\
+  \label{eq:presek-druzine}%
   \Inter{i \in I} A_i &\defeq \set{ x \such \all{ i \in I} x \in A_i }.
-\end{align*}
+\end{align}
 %
-Pozor! Na desni strani imamo razred! Res se lahko zgodi, da dobimo pravi razred, namreč
-kot presek prazne družine:
+Definiciji lahko izrazimo tudi tako, da opredelimo elemente unije in preseka:
 %
 \begin{align*}
-  \Inter{i \in \emptyset} A_i
-  &= \set{ x \such \all{ i \in \emptyset} x \in A_i } \\
-  &= \set { x \such \top } \\
-  &= \Set.
+  x \in \Union{i \in I} A_i &\iff \some{i \in I} x \in A_i,
+  \\
+  x \in \Inter{i \in I} A_i &\iff \all{ i \in I} x \in A_i.
 \end{align*}
+%
+Pozor: na desni strani v~\eqref{eq:unija-druzine} in~\eqref{eq:presek-druzine} imamo razreda! Res se lahko zgodi, da dobimo pravi razred, namreč kot presek prazne družine:
+%
+\begin{equation*}
+  \Inter{i \in \emptyset} A_i
+  = \set{ x \such \all{ i \in \emptyset} x \in A_i }
+  = \set { x \such \top } \supseteq \Set.
+\end{equation*}
 %
 Kdaj pa dobimo množico? Presek neprazne družine je vedno množica. Res, če imamo
 $k \in I$, potem velja
@@ -273,7 +289,7 @@ $k \in I$, potem velja
 %
 Sedaj na desni ne stoji več razred, ampak podmnožica množice~$A_k$.
 
-Kaj pa unija družine množic? Ali je množica? Izkaže se, da za to potrebujemo dodatno pravilo.
+Kaj pa unija družine množic, ali je množica? Izkaže se, da za to potrebujemo dodatno pravilo.
 
 \begin{pravilo}[Unija družine]
   \label{pravilo:unija-druzine}
@@ -284,10 +300,31 @@ Kaj pa unija družine množic? Ali je množica? Izkaže se, da za to potrebujemo
 \subsection{Kartezični produkt družine}
 \label{sec:produkt-druzine}
 
+Kartezični produkt družine je posplošitev kartezičnega produkta dveh množic. Preden ga definiramo, potrebujemo posplošitev pojma ``urejena večterica''.
+
 \begin{definicija}
   \label{def:funkcija-izbire}
   \df{Funkcija izbire} za družino $A : I \to \Set$ je tako prirejanje, ki vsakemu indeksu $i \in I$ priredi natanko en element $f(i) \in A_i$.
 \end{definicija}
+
+Funkcijo izbire za družino $A : I \to \Set$ lahko obravnavamo kot preslikavo z domeno~$I$ in kodomeno $\Union{i \in I} A_i$, ker za vsak $j \in J$ velja $f(j) \in A_j \subseteq \Union{i \in I} A_i$.
+
+\begin{zgled}
+  Vzemimo družino zaprtih intervalov $S : I \to \Set$ iz zgleda~\ref{zgled:druzina-intervalov}.
+  %
+  Vsak izmed predpisov
+  %
+  \begin{align*}
+    f(a, b) &\defeq a, &
+    g(a, b) &\defeq b, &
+    h(a, b) &\defeq \frac{a + b}{2}, &
+    k(a, b) &\defeq \frac{2 a + b}{3}
+  \end{align*}
+  %
+  določa funkcijo izbire $I \to \RR$ za družino~$S$.
+  %
+  Funkcije $f$, $g$, $h$ in $k$ intervalu $S_{(a, b)}$ po vrsti priredijo levo krajišče, desno krajišče, središče in točko, ki interval deli v razmerju $1 : 2$.
+\end{zgled}
 
 \begin{zgled}
   Primer: funkcija izbire za družino

@@ -73,6 +73,8 @@ Pojma monomorfizem in epimorfizem sta uporabna, ker nam omogočata, da \emph{kra
 \end{izrek}
 
 \begin{proof}
+  Dokažimo vse štiri trditve.
+  %
   \begin{enumerate}
   \item Naj bosta $f : A \to B$ in $g : B \to C$ monomorfizma. Dokazujemo, da je
     $g \circ f$ tudi monomorfizem. Naj bosta $h, k : D \to A$ preslikavi, za kateri velja
@@ -108,17 +110,19 @@ Pojma monomorfizem in epimorfizem sta uporabna, ker nam omogočata, da \emph{kra
 
 
 \begin{proof}
+  Dokažimo vse tri ekvivalence.
+  %
   \begin{enumerate}
-  \item ($\Rightarrow$) Če je $f$ monomorfizem in $f(x) = f(y)$, obravnavajmo preslikavi
+  \item Denimo, da je $f$ monomorfizem, in dokažimo, da je injektivna. Naj bo $f(x) = f(y)$. Obravnavajmo preslikavi
   $(u \mapsto x) : \one \to A$ in $(u \mapsto y) : \one \to A$. Tedaj je
   $(f \circ (u \mapsto x)) \unit = f(x) = f(y) = (f \circ (u \mapsto y)) \unit$, torej
   $(u \mapsto x) = (u \mapsto y)$ in sledi $x = y$.
 
-  ($\Leftarrow$) Če je $f$ injektivna in $f \circ g = f \circ h$, potem je za vsak $x$
+  Obratno, denimo, da je $f$ injektivna, in dokažimo, da je monomorfizem. Če je $f \circ g = f \circ h$, potem je za vsak $x$
   $f(g(x)) = f(h(x))$, torej $g(x) = h(x)$ za vsak $x$, torej $g = h$.
 
   \item
-    ($\Rightarrow$) Če je $f$ epimorfizem: obravnavajmo množico
+    Denimo, da je $f$ epimorfizem, in dokažimo, da je surjektivna. Obravnavajmo množico
     % 
     \begin{equation*}
       S \defeq \set{ z \in B \such \some{x \in A} f(x) = z }
@@ -127,15 +131,18 @@ Pojma monomorfizem in epimorfizem sta uporabna, ker nam omogočata, da \emph{kra
     ter preslikavi $\chi_S : B \to \two$ in $\konst{\top} : B \to \two$. Ker velja
     $\chi_S \circ f = \konst{\top} \circ f$, sledi $\chi_S = \konst{\top}$, torej $S = B$, kar je surjektivnost.
 
-    ($\Leftarrow$) Če je $f$ surjektivna in $g \circ f = h \circ f$: naj bo $y \in B$. Obstaja $x \in A$, da je $f(x) = y$. Torej je $g(y) = g(f(x)) = h(f(x)) = h(y)$.
+    Obratno, denimo, da je $f$ surjektivna, in dokažimo, da je epimorfizem. Naj bo $g \circ f = h \circ f$ in $y \in B$. Obstaja $x \in A$, da je $f(x) = y$. Torej je $g(y) = g(f(x)) = h(f(x)) = h(y)$.
     Torej je $g = h$.
 
-  \item ($\Rightarrow$) Če je $f$ izomorfizem, potem:
+  \item Denimo, da je $f$ izomorfizem, in dokažimo, da je bijektivna.
     %
-    je $f$ epimorfizem, ker je $\id[B] = f \circ \inv{f}$ epimorfizem;
-    je $f$ monomorfizem, ker je $\id[A] = \inv{f} \circ f$ monomorfizem.
+    Preslikava $f$ je epimorfizem, ker je $\id[B] = f \circ \inv{f}$ epimorfizem.
+    %
+    Preslikava $f$ je monomorfizem, ker je $\id[A] = \inv{f} \circ f$ monomorfizem.
+    %
+    Po prvih dveh točkah je torej surjektivna in injektivna.
 
-    ($\Leftarrow$) Če je $f$ bijektivna, potem je njen inverz $\inv{f}$ definiran s predpisom
+    Obratno, denimo, da je $f$ bijektivna, in dokažimo, da je izomorfizem. Inverz $\inv{f}$ definiramo s predpisom
     %
     \begin{equation*}
       \inv{f}(y) \defeq \descr{x \in A} f(x) = y \qquad\qquad
@@ -183,36 +190,45 @@ Spoznajmo še pojem retrakcije in prereza. Na predavanjih bomo s sliko pojasnili
 \section{Slike in praslike}
 \label{sec:slike-in-praslike}
 
-\subsection{Izpeljane množice}
-\label{sec:izpeljane-mnozice}
-
-Naj bo $f : A \to B$ preslikava. Tedaj definiramo \df{izpeljano množico}
+Naj bo $f : A \to B$ preslikava. Definirajmo \df{izpeljano množico}
 %
 \begin{equation*}
   \set{ f(x) \such x \in A }
-  \defeq \set{ y \in B \such \some{x \in A} y = f(x) },
+  \defeq \set{ y \in B \such \some{x \in A} y = f(x) }.
 \end{equation*}
 %
-ter \df{izpeljano množico s pogojem}
+Izpeljana množica ni nič drugega kot zaloga vrednosti~$f$, vsebuje tiste elemente~$B$, ki so vrednosti~$f$.
+%
+Namen definicije je predvsem prikladen zapis $\set{ f(x) \such x \in A }$, ki je krajši in lažje razumljiv kot ekvivalentni zapis podmnožice na desni.
+
+Poznamo tudi \df{izpeljano množico s pogojem}
 %
 \begin{equation*}
   \set{ f(x) \such x \in A \such \phi(x) }
-  \defeq \set{ y \in B \such \some{x \in A} \phi(x) \land y = f(x) }.
+  \defeq \set{ y \in B \such \some{x \in A} \phi(x) \land y = f(x) },
 \end{equation*}
 %
-Običajno se piše izpeljano množico s pogojem kar
+pri kateri zalogo vrednosti omejimo še s pogojem~$\phi(x)$. Zgornji zapis poudarja, da izpeljana množica s pogojem sestoji iz treh delov: vrednosti preslikave $f(x)$, elementi $x \in A$ in pogoja $\phi(x)$.
+%
+Bolj običajen je zapis:
 %
 \begin{equation*}
   \set{ f(x) \such x \in A \land \phi(x) }.
 \end{equation*}
-%
+
 \begin{zgled}
   Množica vseh kvadratov naravnih števil je izpeljana množica $\set{ n^2 \such n \in \NN }$.
 \end{zgled}
 
+\begin{zgled}
+  Množica vseh kvadratov praštevil je izpeljana množica
+  %
+  \begin{equation*}
+    \set{ n^2 \such \text{$n \in \NN$ in $n$ je praštevilo}}.
+  \end{equation*}
+\end{zgled}
 
-\subsection{Slike in praslike}
-\label{sec:slike-in-praslike-definicija}
+
 
 \begin{definicija}
   \label{def:praslika-slika}

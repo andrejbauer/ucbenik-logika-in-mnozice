@@ -1,21 +1,20 @@
 \chapter{Ekvivalenčne relacije}
+\label{cha:ekvivalencne-relacije}
 
 \section{Ekvivalenčne relacije}
+\label{sec:ekvivalencne-relacije}
 
 \begin{definicija}
-  Relacija $R \subseteq A \times A$ je \textbf{ekvivalenčna relacija}, če je refleksivna, tranzitivna in simetrična. Kadar velja $x \rel{R} y$, pravimo, da sta $x$ in $y$ \textbf{ekvivalentna} glede na~$R$.
+  \label{def:ekvivalencna-relacija}
+  Relacija $R \subseteq A \times A$ je \df{ekvivalenčna relacija}, če je refleksivna, tranzitivna in simetrična. Kadar velja $x \rel{R} y$, pravimo, da sta $x$ in $y$ \df{ekvivalentna} glede na~$R$.
 \end{definicija}
-
-\begin{opomba}
-  Kdor reče ">ekvivalentna relacija"<, je noob. Kdor reče, da sta ">$x$ in $y$
-  ekvivalenčna"<, je rookie.
-\end{opomba}
 
 Ekvivalenčne relacije se običajno označuje s simboli, ki so podobni znaku za enakost:
 $\equiv$, $\sim$, $\simeq$, $\cong$.
 
 \begin{zgled}
   Primeri ekvivalenčnih relacij:
+  %
   \begin{enumerate}
     \item Relacija ">vzporednost"< med premicami v ravnini.
     \item Relacija ">skladnost"< med trikotniki v ravnini.
@@ -28,8 +27,9 @@ $\equiv$, $\sim$, $\simeq$, $\cong$.
 \end{zgled}
 
 \subsection{Ekvivalenčna relacija porojena s preslikavo}
+\label{sec:porojena-ekvivalencna-relacija}
 
-Posebej pomemben je primer ekvivalenčne relacije \textbf{porojene (ali inducirane) s preslikavo}:
+Posebej pomemben je primer ekvivalenčne relacije \df{porojene (ali inducirane) s preslikavo}:
 naj bo $f : A \to B$ preslikava in definirajmo relacijo $\sim_f$ na $A$ s predpisom
 %
 \begin{equation*}
@@ -51,6 +51,7 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
   torej $P$ množica vseh premic, $\RR^2$ množica vektorjev v ravnini, in $s : P \to \RR^2$
   preslikava, ki premici $P$ priredi njen enotski smerni vektor, ki leži v zgornji polravnini ali
   na pozitivnem delu osi $x$, tedaj velja
+  %
   \begin{equation*}
     p \parallel q \liff s(p) = s(q).
   \end{equation*}
@@ -59,20 +60,22 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
 \end{zgled}
 
 \section{Ekvivalenčni razredi in kvocientne množice}
+\label{sec:ekvivalencni-razredi}
 
 \begin{definicija}
-  Naj bo $E \subseteq A \times A$ ekvivalenčna relacija. \textbf{Ekvivalenčni razred} elementa $x \in A$ je množica
+  \label{def:ekvivalencni-razred}
+  Naj bo $E \subseteq A \times A$ ekvivalenčna relacija. \df{Ekvivalenčni razred} elementa $x \in A$ je množica
   $[x]_E \defeq \set{ y \in A \such x \rel{E} y }$. Z besedami: ekvivalenčni razred~$x$ je množica vseh elementov, ki so mu
   ekvivalentni.
 \end{definicija}
 
 \begin{opomba}
-  Kdor reče ">ekvivalentni razred"<, je newbie.
-  Če pustimo šalo ob strani: ekvivalenčni razredi se tako imenujejo zaradi zgodovinskih razlogov. Beseda ">razred"< nakazuje dejstvo, da imajo elementi ekvivalenčnega razreda vsi nekaj skupnega (">delavski razred"<, ">Tina Maze je razred zase"<) in ne, da niso množice (saj očitno so).
+  Ekvivalenčni razredi se tako imenujejo zaradi zgodovinskih razlogov. Beseda ">razred"< nakazuje dejstvo, da imajo elementi ekvivalenčnega razreda vsi nekaj skupnega (">delavski razred"<, ">Tina Maze je razred zase"<) in ne, da niso množice (saj očitno so).
 \end{opomba}
 
 \begin{definicija}
-  Naj bo $E \subseteq A \times A$ ekvivalenčna relacija. \textbf{Kvocientna ali faktorska množica} ali \textbf{kvocient} $A/E$ je množica vseh ekvivalenčnih razredov:
+  \label{def:kvocientna-mnozica}
+  Naj bo $E \subseteq A \times A$ ekvivalenčna relacija. \df{Kvocientna ali faktorska množica} ali \df{kvocient} $A/E$ je množica vseh ekvivalenčnih razredov:
   %
   \begin{equation*}
     A/E \defeq \set{ \xi \in \pow{A} \such \some{x \in A} \xi = [x]_E }.
@@ -84,11 +87,12 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
     A/E = \set{ [x]_E \such x \in A }.
   \end{equation*}
   %
-  \textbf{Kanonična kvocientna preslikava} $q_E : A \to A/E$ je preslikava, ki vsakemu elementu
+  \df{Kanonična kvocientna preslikava} $q_E : A \to A/E$ je preslikava, ki vsakemu elementu
   priredi njegov ekvivalenčni razred: $q_E(x) \defeq [x]_E$.
 \end{definicija}
 
 \begin{izrek}
+  \label{izrek:ekvivalencna-porojena}
   Vsaka ekvivalenčna relacija je porojena z neko preslikavo.
 \end{izrek}
 
@@ -113,9 +117,11 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
 
 
 \subsection{Razdelitev množice}
+\label{sec:razdelitev}
 
 \begin{definicija}
-  \textbf{Razdelitev} ali \textbf{particija} množice $A$ je množica nepraznih, paroma
+  \label{def:razdelitev}
+  \df{Razdelitev} ali \df{particija} množice $A$ je množica nepraznih, paroma
   disjunktnih množic, ki tvorijo pokritje $A$ (kar pomeni, da je $A$ enaka njihovi uniji). Se
   pravi, to je množica $S \subseteq \pow{A}$, za katero velja:
   %
@@ -142,6 +148,7 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
 \end{zgled}
 
 \begin{izrek}
+  \label{izrek:razredi-razdelitev}
   Naj bo $E \subseteq A \times A$ ekvivalenčna relacija. Njeni ekvivalenčni razredi tvorijo
   razdelitev množice $A$.
 \end{izrek}
@@ -161,6 +168,7 @@ Ali je vsaka ekvivalenčna relacija porojena z neko preslikavo?
 Torej vsaka ekvivalenčna relacija na $A$ določa razdelitev množice $A$, namreč na
 ekvivalenčne razrede. Velja pa tudi obrat: vsaka razdelitev $S \subseteq \pow{A}$ določa ekvivalenčno
 relacijo na $A$, namreč $\simeq_S$ definirano s predpisom
+%
 \begin{equation*}
     x \simeq_S y \defiff \some{B \in S} x \in B \land y \in B.
 \end{equation*}
@@ -170,7 +178,7 @@ smo ugotovili, da imamo izomorfizem množic
 %
 \begin{multline*}
   \set{ E \subseteq A \times A \such \text{$E$ je ekvivalenčna relacija na $A$} } \\
-  \iso \set{ S \subseteq \pow{A} \such \text{$S$ je razdelitev $A$} }.
+  \cong \set{ S \subseteq \pow{A} \such \text{$S$ je razdelitev $A$} }.
 \end{multline*}
 %
 V eno smer izomorfizem ekvivalenčni relaciji $E$ priredi njeno razdelitev, v drugo pa razdelitvi priredimo ekvivalenčno
@@ -178,13 +186,15 @@ relacijo, kakor smo to opisali zgoraj. (Premislite, da sta ti preslikavi inverza
 
 
 \subsection{Prerezi kvocientne preslikave in aksiom izbire}
+\label{sec:prerezi-in-aksiom-izbire}
 
 Ekvivalenčni razred je natanko določen že z enim od svojih elementov, zato pogosto želimo
 namesto ekvivalenčnih razredov navesti le njihove predstavnike.
 
 \begin{definicija}
+  \label{def:izbor-predstavnikov}
   Naj bo $E$ ekvivalenčna relacija na $A$. Množico $C \subseteq A$, ki vsak
-  ekvivalenčni razred relacije $E$ seka natanko enkrat, imenujemo \textbf{izbor predstavnikov}
+  ekvivalenčni razred relacije $E$ seka natanko enkrat, imenujemo \df{izbor predstavnikov}
   (ekvivalenčnih razredov) za relacijo $E$.
 \end{definicija}
 
@@ -199,6 +209,7 @@ ekvivalenčnemu razredu $\xi$ tisti $x \in \xi$, ki je element $C$:
 Preslikava $c : A/E \to A$ je \emph{prerez} kvocientne preslikave $q_E : A \to A/E$.
 
 \begin{izjava}
+  \label{izjava:prerez-izbor}
   Če je $s : A/E \to A$ prerez kvocientne preslikave $q_E : A \to A/E$, potem je
   njegova slika $\img{s}(A/E) = \set{ s(\xi) \such \xi \in A/E }$ izbor predstavnikov za $E$.
 \end{izjava}
@@ -211,14 +222,14 @@ Ker izbor predstavnikov in prerez kvocientne preslikave določata drug drugega, 
 prerez imenujemo ">izbor predstavnikov"<.
 
 \begin{zgled}
-  Definirajmo $\sim$ na množici celih števil $Z$ s predpisom
+  Definirajmo $\sim$ na množici celih števil $\ZZ$ s predpisom
   %
   \begin{equation*}
     a \sim b \defiff 7 \mathrel{|} a - b.
   \end{equation*}
   %
   Torej sta števili $a$ in $b$ ekvivalentni, če dasta enak ostanek pri deljenju s~$7$,
-  na primer $13 \sim 20$ in $\lnot (13 \sim 15)$.
+  na primer $13 \sim 20$ in $\neg (13 \sim 15)$.
   %
   Ekvivalenčni razred števila $a$ dobimo tako, da $a$ prištejemo vse večkratnike števila $7$:
   %
@@ -227,6 +238,7 @@ prerez imenujemo ">izbor predstavnikov"<.
   \end{equation*}
   %
   Na primer,
+  %
   \begin{equation*}
     [13]_\sim = \set{ 7 \cdot k + 13 \such k \in \ZZ }
            = \set{ \ldots, -22, -15, -8, -1, 6, 13, 20, 27, 34, 41, \ldots}.
@@ -254,6 +266,7 @@ enostavno, kot se zdi na prvi pogled, doma premislite o naslednji nalogi.
 \end{vaja}
 
 \begin{izrek}
+  \label{izrek:oblike-aksioma-izbire}
   Naslednje izjave so ekvivalentne:
   %
   \begin{enumerate}
@@ -273,7 +286,7 @@ enostavno, kot se zdi na prvi pogled, doma premislite o naslednji nalogi.
   ($2 \lthen 3$):
   %
   Naj bo $A : I \to \Set$ družina nepraznih množic. Naj bo $\sim$ ekvivalenčna relacija
-  na koproduktu $K \defeq \sum_{i \in I} A_i$, porojena s prvo projekcijo $\fst : S \to I$, t.j.,
+  na koproduktu $K \defeq \Sum{i \in I} A_i$, porojena s prvo projekcijo $\fst : K \to I$, t.j.,
   %
   \begin{equation*}
     \inj[i](x) \sim \inj[j](y) \liff i = j.
@@ -281,7 +294,7 @@ enostavno, kot se zdi na prvi pogled, doma premislite o naslednji nalogi.
   %
   Po predpostavki (2) obstaja izbor predstavnikov za $\sim$, se pravi taka množica $C \subseteq K$, da
   za vsak $u \in K$ obstaja natanko en $v \in C$, da je $\fst(u) = \fst(v)$. Definirajmo $f : I \to
-  \bigcup A$ s predpisom
+  \Union{i \in I} A_i$ s predpisom
   %
   \begin{equation*}
     f(i) \defeq \descr{x \in A_i} \inj[i](x) \in C
@@ -306,24 +319,26 @@ enostavno, kot se zdi na prvi pogled, doma premislite o naslednji nalogi.
   Naj bo $f : X \to Y$ surjektivna. Definirajmo družino $A : Y \to \Set$ s
   predpisom $A_y = \invimg{f}(\set{y})$. Ker je $f$ surjektivna, je $A$ družina nepraznih
   množic. Po predpostavki (4) je produkt te družine neprazen, torej vsebuje neko
-  funkcijo izbire $c : Y \to \bigcup A$, se pravi, da je $f(c(y)) = y$ za vsak $y \in Y$.
-  Opazimo še, da je $\bigcup A = Y$, torej je $c$ prerez $f$.
+  funkcijo izbire $c : Y \to \Union{y \in Y} A_y$, se pravi, da je $f(c(y)) = y$ za vsak $y \in Y$.
+  Opazimo še, da je $\Union{y \in Y} A_y = X$, torej je $c$ prerez $f$.
 \end{proof}
 
 Izbor predstavnikov je torej ekvivalenten še nekaterim drugim trditvam. Pa te veljajo? Za
 to potrebujemo aksiom.
 
 \begin{aksiom}[Aksiom izbire]
+  \label{aksiom:izbire}
   Vsaka družina nepraznih množic ima funkcijo izbire.
 \end{aksiom}
 
 Se pravi, če je $A : I \to \Set$ taka družina množic, da za vsak $i \in I$ velja $A_i \neq \emptyset$,
-tedaj obstaja $f : I \to \bigcup A$, za katerega je $f(i) \in A_i$ za vse $i \in I$.
+tedaj obstaja $f : I \to \Union{i \in I} A_i$, za katerega je $f(i) \in A_i$ za vse $i \in I$.
 %
 O aksiomu izbire bomo še govorili.
 
 
 \subsection{Univerzalna lastnost kvocientne množice}
+\label{sec:univerzalna-lastnost-kvocienta}
 
 Naj bo $E$ ekvivalenčna relacija na $A$ in $B$ množica. Pogosto želimo definirati
 preslikavo
@@ -335,6 +350,7 @@ preslikavo
 s pomočjo preslikave $A \to B$. Kdaj lahko to naredimo?
 
 \begin{izrek}
+  \label{izrek:univerzalna-lastnost-kvocienta}
   Naj bo $E$ ekvivalenčna relacija na $A$ in $g : A \to B$ preslikava, ki je \emph{skladna} z $E$, kar pomeni da $g$
   slika ekvivalentne elemente v enake: $\all{x, y \in A} x \rel{E} y \lthen g(x) = g(y)$. Tedaj obstaja natanko ena
   preslikava $f : A/E \to B$, da je $f([x]_E) = g(x)$ za vse $x \in A$, ali drugače povedano, $f \circ q_E = g$.
@@ -356,7 +372,7 @@ s pomočjo preslikave $A \to B$. Kdaj lahko to naredimo?
   \begin{itemize}
   \item
     Enoličnost: če je $\phi(\xi, y_1)$ in $\phi(\xi, y_2)$, potem obstajata $x_1, x_2 \in \xi$, da je $g(x_1) = y_1$
-    in $g(x_2) = y_2$. Ker pa velja $x_1 \rel{E} x_2$ in je $g$ skladna z $E$, sledi $y_1 = g(x1) = g(x_2) = y_2$.
+    in $g(x_2) = y_2$. Ker pa velja $x_1 \rel{E} x_2$ in je $g$ skladna z $E$, sledi $y_1 = g(x_1) = g(x_2) = y_2$.
 
   \item  Celovitost: naj bo $\xi \in A/E$. Tedaj obstaja $x \in \xi$. Očitno velja $\phi(\xi, g(x))$.
   \end{itemize}
@@ -365,17 +381,14 @@ s pomočjo preslikave $A \to B$. Kdaj lahko to naredimo?
   velja $\phi([x]_E, f([x]_E))$, od tod pa iz definicije $\phi$ sledi tudi $g(x) = f([x]_E)$.
 \end{proof}
 
-\begin{opomba}
-  Profesorja prosite, da pojasni ali sem zapiše, zakaj se reče ">univerzalna lastnost"< kvocientne množice.
-\end{opomba}
-
 
 \section{Kanonična razčlenitev preslikave}
+\label{sec:kanonicna-razclenitev}
 
 Naj bo $f : A \to B$ preslikava. Naj bo $\sim_f$ ekvivalenčna relacija na $A$, ki jo porodi
 $f$, in $q_f : A \to A/{\sim_f}$ kanonična kvocientna preslikava (morali bi jo pisati $q_{\sim_f}$,
 kar je nečitljivo). Naj bo $i_f : \img{f}(A) \to B$ kanonična inkluzija slike $f$ v kodomeno.
-Preslikava $f : A \to \img{f}(A)$ je skladna s $\sim_f$, zato obstaja (natanko ena) preslikava
+Preslikava $(x \mapsto f(x)) : A \to \img{f}(A)$ je skladna s $\sim_f$, zato obstaja (natanko ena) preslikava
 $b_f : A/{\sim_f} \to \img{f}(A)$, da velja $b_f([x]_\sim) = f(x)$. Trdimo:
 %
 \begin{enumerate}
@@ -400,5 +413,5 @@ injektivna. Ostane nam še bijektivnost preslikave $b_f$:
   torej je $x \sim_f y$ in zato $\xi = [x]_\sim = [y]_\sim = \zeta$.
 
   \item $b_f$ je surjektivna: naj bo $u \in \img{f}(A)$. Tedaj obstaja $x \in A$, da je $u = f(x)$.
-  Vzemimo $\xi = [x]_E$ in preverimo: $b_f(\xi) = b_f([x]_\sim) =f(x) = u$.
+  Vzemimo $\xi = [x]_\sim$ in preverimo: $b_f(\xi) = b_f([x]_\sim) =f(x) = u$.
 \end{itemize}
